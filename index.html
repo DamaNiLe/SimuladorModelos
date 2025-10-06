@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Modelos Estocásticos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Simulador de Modelos Estocásticos 📊</h1>
+            <p>Sistema Interactivo de Modelado y Dinámica de Sistemas Estocásticos</p>
+            <p class="credit">Desarrollado por <strong>Damaris Nina Leonardini</strong></p>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand">Simulador</div>
+            <nav class="side-nav">
+                <button class="side-link active" data-target="intro">Inicio</button>
+                <button class="side-link" data-target="e1">Depósito a Plazo Fijo</button>
+                <button class="side-link" data-target="e2">Depósito Variable</button>
+                <button class="side-link" data-target="e3">Juego de Dados</button>
+                <button class="side-link" data-target="e4">Clientes en Tienda</button>
+                <button class="side-link" data-target="e5">Inventario de Azúcar</button>
+                <button class="side-link" data-target="e6">Gallina Ponedora</button>
+            </nav>
+        </aside>
+
+        <div class="content-area">
+    <!-- Intro / Home Navigation -->
+    <section id="intro" class="intro-section container">
+        <h2 class="intro-title">Bienvenida</h2>
+        <p class="intro-text">Explora los ejercicios de simulación. Usa los botones para ingresar a cada módulo. Desarrollado por <strong>Damaris Nina Leonardini</strong>.</p>
+        <div class="cards">
+            <button class="card" data-target="e3">
+                <h3>E3</h3>
+                <p>Juego de Dados</p>
+            </button>
+            <button class="card" data-target="e4">
+                <h3>E4</h3>
+                <p>Clientes en Tienda</p>
+            </button>
+            <button class="card" data-target="e5">
+                <h3>E5</h3>
+                <p>Inventario de Azúcar</p>
+            </button>
+            <button class="card secondary" data-target="e1"><h3>E1</h3><p>Depósito Fijo</p></button>
+            <button class="card secondary" data-target="e2"><h3>E2</h3><p>Depósito Variable</p></button>
+            <button class="card secondary" data-target="e6"><h3>E6</h3><p>Gallina Ponedora</p></button>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- E1: Depósito a Plazo Fijo -->
+        <section id="e1" class="exercise-section" style="display: none;">
+            <h2 class="exercise-title">E1: Sistema de Depósito a Plazo Fijo</h2>
+            <div class="exercise-description">
+                <strong>Descripción:</strong> Simulación simple de interés compuesto anual para un capital inicial, una tasa fija y un tiempo fijo.
+            </div>
+            
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="e1-capital">Capital Inicial (K₀) ($):</label>
+                    <input type="number" id="e1-capital" step="0.01" value="10000" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="e1-tiempo">Tiempo Total (T) (años):</label>
+                    <input type="number" id="e1-tiempo" value="5" min="1">
+                </div>
+                <div class="input-group">
+                    <label for="e1-tasa">Tasa de Interés (i) (decimal):</label>
+                    <input type="number" id="e1-tasa" step="0.001" value="0.035" min="0" max="1">
+                </div>
+            </div>
+            
+            <button class="simulate-btn" onclick="simularE1()">Simular E1</button>
+            <div id="e1-results" class="results-container" style="display: none;"></div>
+        </section>
+
+        <!-- E2: Depósito Variable -->
+        <section id="e2" class="exercise-section" style="display: none;">
+            <h2 class="exercise-title">E2: Sistema de Depósito a Plazo Variable</h2>
+            <div class="exercise-description">
+                <strong>Descripción:</strong> Simulación de interés compuesto anual donde la tasa de interés se determina por el capital inicial según rangos definidos.
+            </div>
+            
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="e2-capital">Capital Inicial (K₀) ($):</label>
+                    <input type="number" id="e2-capital" step="0.01" value="50000" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="e2-tiempo">Tiempo Total (T) (años):</label>
+                    <input type="number" id="e2-tiempo" value="5" min="1">
+                </div>
+            </div>
+            
+            <h4>Rangos de Tasa de Interés:</h4>
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="e2-rango1-max">Rango 1: K ≤ ($):</label>
+                    <input type="number" id="e2-rango1-max" step="0.01" value="10000" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="e2-tasa1">Tasa 1 (i₁) (decimal):</label>
+                    <input type="number" id="e2-tasa1" step="0.001" value="0.025" min="0" max="1">
+                </div>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="e2-rango2-max">Rango 2: K ≤ ($):</label>
+                    <input type="number" id="e2-rango2-max" step="0.01" value="100000" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="e2-tasa2">Tasa 2 (i₂) (decimal):</label>
+                    <input type="number" id="e2-tasa2" step="0.001" value="0.035" min="0" max="1">
+                </div>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="e2-tasa3">Tasa 3 (i₃) para K > Rango 2 (decimal):</label>
+                    <input type="number" id="e2-tasa3" step="0.001" value="0.045" min="0" max="1">
+                </div>
+            </div>
+            
+            <button class="simulate-btn" onclick="simularE2()">Simular E2</button>
+            <div id="e2-results" class="results-container" style="display: none;"></div>
+        </section>
+
+        <!-- E3: Juego de Dados -->
+        <section id="e3" class="exercise-section" style="display: none;">
+            <h2 class="exercise-title">E3: Juego de Dados</h2>
+            <div class="exercise-description">
+                <strong>Descripción:</strong> Simulación del lanzamiento de 2 dados. Si la suma es 7, el jugador gana; si no es 7, la casa gana.
+            </div>
+            
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="e3-juegos">Número Máximo de Juegos (NMJ):</label>
+                    <input type="number" id="e3-juegos" value="100" min="1">
+                </div>
+                <div class="input-group">
+                    <label for="e3-precio">Precio Unitario del Juego (PUJ) ($):</label>
+                    <input type="number" id="e3-precio" step="0.01" value="10" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="e3-costo">Costo si suma=7 (CUS7) ($):</label>
+                    <input type="number" id="e3-costo" step="0.01" value="50" min="0">
+                </div>
+            </div>
+            
+            <button class="simulate-btn" onclick="simularE3()">Simular E3</button>
+            <div id="e3-results" class="results-container" style="display: none;"></div>
+        </section>
+
+        <!-- E4: Clientes en Tienda -->
+        <section id="e4" class="exercise-section" style="display: none;">
+            <h2 class="exercise-title">E4: Clientes en una Tienda</h2>
+            <div class="exercise-description">
+                <strong>Descripción:</strong> Simulación de ventas diarias donde la llegada de clientes y compra de artículos siguen distribuciones de probabilidad.
+            </div>
+            
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="e4-horas">Número Máximo de Horas (NMH):</label>
+                    <input type="number" id="e4-horas" value="8" min="1">
+                </div>
+                <div class="input-group">
+                    <label for="e4-costo-fijo">Costo Fijo Diario (CF) ($):</label>
+                    <input type="number" id="e4-costo-fijo" step="0.01" value="100" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="e4-costo-adq">Costo Unitario Adquisición (CUA) ($):</label>
+                    <input type="number" id="e4-costo-adq" step="0.01" value="5" min="0">
+                </div>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="e4-precio-venta">Precio Venta Unitario (PVU) ($):</label>
+                    <input type="number" id="e4-precio-venta" step="0.01" value="15" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="e4-clientes-min">Llegada Clientes (Min/hora):</label>
+                    <input type="number" id="e4-clientes-min" value="0" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="e4-clientes-max">Llegada Clientes (Max/hora):</label>
+                    <input type="number" id="e4-clientes-max" value="4" min="1">
+                </div>
+            </div>
+            
+            <h4>Tabla de Probabilidad de Artículos por Cliente:</h4>
+            <table class="probability-table">
+                <thead>
+                    <tr>
+                        <th>Artículos</th>
+                        <th>Probabilidad</th>
+                        <th>Rango Acumulado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>0</td>
+                        <td><input type="number" id="e4-prob-0" step="0.01" value="0.2" min="0" max="1" style="width: 80px;"></td>
+                        <td>[0 - 0.2]</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td><input type="number" id="e4-prob-1" step="0.01" value="0.3" min="0" max="1" style="width: 80px;"></td>
+                        <td>(0.2 - 0.5]</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><input type="number" id="e4-prob-2" step="0.01" value="0.4" min="0" max="1" style="width: 80px;"></td>
+                        <td>(0.5 - 0.9]</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td><input type="number" id="e4-prob-3" step="0.01" value="0.1" min="0" max="1" style="width: 80px;"></td>
+                        <td>(0.9 - 1.0]</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <button class="simulate-btn" onclick="simularE4()">Simular E4</button>
+            <div id="e4-results" class="results-container" style="display: none;"></div>
+        </section>
+
+        <!-- E5: Inventario Azúcar -->
+        <section id="e5" class="exercise-section" style="display: none;">
+            <h2 class="exercise-title">E5: Sistema de Inventario de Azúcar</h2>
+            <div class="exercise-description">
+                <strong>Descripción:</strong> Simulación de un sistema de inventario periódico (Q,R) de azúcar con demanda exponencial, tiempo de entrega uniforme y costos asociados.
+            </div>
+            
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="e5-dias">Horizonte de Días (NMD):</label>
+                    <input type="number" id="e5-dias" value="30" min="1">
+                </div>
+                <div class="input-group">
+                    <label for="e5-capacidad">Capacidad Bodega (CBOD) (Kg):</label>
+                    <input type="number" id="e5-capacidad" value="1000" min="1">
+                </div>
+                <div class="input-group">
+                    <label for="e5-periodo">Período de Revisión (días):</label>
+                    <input type="number" id="e5-periodo" value="7" min="1">
+                </div>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="e5-costo-ordenar">Costo de Ordenar (CORD) ($):</label>
+                    <input type="number" id="e5-costo-ordenar" step="0.01" value="50" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="e5-costo-inventario">Costo Unitario Inventario (CUI) ($/Kg):</label>
+                    <input type="number" id="e5-costo-inventario" step="0.01" value="0.5" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="e5-costo-adquisicion">Costo Unitario Adquisición (CUA) ($/Kg):</label>
+                    <input type="number" id="e5-costo-adquisicion" step="0.01" value="3" min="0">
+                </div>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="e5-precio-venta">Precio Unitario Venta (PUV) ($/Kg):</label>
+                    <input type="number" id="e5-precio-venta" step="0.01" value="5" min="0">
+                </div>
+                <div class="input-group">
+                    <label for="e5-media-demanda">Media Demanda Exponencial (λ) (Kg/día):</label>
+                    <input type="number" id="e5-media-demanda" step="0.01" value="100" min="0.01">
+                </div>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="e5-tiempo-entrega-min">Tiempo Entrega Min (días):</label>
+                    <input type="number" id="e5-tiempo-entrega-min" value="1" min="1">
+                </div>
+                <div class="input-group">
+                    <label for="e5-tiempo-entrega-max">Tiempo Entrega Max (días):</label>
+                    <input type="number" id="e5-tiempo-entrega-max" value="3" min="1">
+                </div>
+            </div>
+            
+            <div class="final-results" id="e5-summary-initial">
+                <h3>Indicadores (Iniciales)</h3>
+                <div class="result-item">Ingreso Bruto Diario (IBRU) - Bs: <span id="e5-ibru" class="result-value">0.00</span></div>
+                <div class="result-item">Costo Total (CTOT) - Bs: <span id="e5-ctot" class="result-value">0.00</span></div>
+                <div class="result-item">Ganancia Neta (GNETA) - Bs: <span id="e5-gneta" class="result-value">0.00</span></div>
+                <div class="result-item">Demanda Insatisfecha Total (DIT) - Kg: <span id="e5-dit" class="result-value">0</span></div>
+            </div>
+            <button class="simulate-btn" onclick="simularE5()">Simular E5</button>
+            <div id="e5-results" class="results-container" style="display: none;"></div>
+        </section>
+
+        <!-- E6: Gallina Ponedora -->
+        <section id="e6" class="exercise-section" style="display: none;">
+            <h2 class="exercise-title">E6: Gallina Ponedora</h2>
+            <div class="exercise-description">
+                <strong>Descripción:</strong> Simulación de la puesta de huevos (distribución de Poisson) y el destino de esos huevos (roto, pollo, huevo) y la supervivencia de los pollos.
+            </div>
+            
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="e6-dias">Horizonte de Días (NMD):</label>
+                    <input type="number" id="e6-dias" value="30" min="1">
+                </div>
+                <div class="input-group">
+                    <label for="e6-media-poisson">Media de Poisson (λ) para Huevos/Día:</label>
+                    <input type="number" id="e6-media-poisson" step="0.01" value="2" min="0.01">
+                </div>
+                <div class="input-group">
+                    <label for="e6-precio-huevo">Precio Venta Huevo (PVUH) ($):</label>
+                    <input type="number" id="e6-precio-huevo" step="0.01" value="0.5" min="0">
+                </div>
+            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="e6-precio-pollo">Precio Venta Pollo (PVUP) ($):</label>
+                    <input type="number" id="e6-precio-pollo" step="0.01" value="10" min="0">
+                </div>
+            </div>
+            
+            <h4>Probabilidades de Eventos del Huevo:</h4>
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="e6-prob-roto">Probabilidad Huevo Roto (P_Roto) (%):</label>
+                    <input type="number" id="e6-prob-roto" step="0.01" value="20" min="0" max="100">
+                </div>
+                <div class="input-group">
+                    <label for="e6-prob-pollo">Probabilidad Pollo Nacido (P_Pollo) (%):</label>
+                    <input type="number" id="e6-prob-pollo" step="0.01" value="30" min="0" max="100">
+                </div>
+                <div class="input-group">
+                    <label for="e6-prob-huevo">Probabilidad Huevo Permanece (P_Huevo) (%):</label>
+                    <input type="number" id="e6-prob-huevo" step="0.01" value="50" min="0" max="100">
+                </div>
+            </div>
+            
+            <h4>Probabilidades de Supervivencia del Pollo:</h4>
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="e6-prob-muerte">Probabilidad Pollo Muere (P_Muerte) (%):</label>
+                    <input type="number" id="e6-prob-muerte" step="0.01" value="20" min="0" max="100">
+                </div>
+                <div class="input-group">
+                    <label for="e6-prob-supervivencia">Probabilidad Pollo Sobrevive (P_Supervivencia) (%):</label>
+                    <input type="number" id="e6-prob-supervivencia" step="0.01" value="80" min="0" max="100">
+                </div>
+            </div>
+            
+            <button class="simulate-btn" onclick="simularE6()">Simular E6</button>
+            <div id="e6-results" class="results-container" style="display: none;"></div>
+        </section>
+        </div> <!-- /.content-area -->
+    </div> <!-- /.layout -->
+
+    <footer class="footer">
+        <div class="container">Desarrollado por <strong>Damaris Nina Leonardini</strong></div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Utility functions
+        function validateInput(value, min = 0, required = true) {
+            if (required && (value === '' || value === null || value === undefined)) {
+                return false;
+            }
+            const num = parseFloat(value);
+            return !isNaN(num) && num >= min;
+        }
+
+        function showError(containerId, message) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = `<div class="error-message">Error: ${message}</div>`;
+            container.style.display = 'block';
+        }
+
+        function createTable(headers, rows) {
+            let table = '<table class="simulation-table"><thead><tr>';
+            headers.forEach(header => {
+                table += `<th>${header}</th>`;
+            });
+            table += '</tr></thead><tbody>';
+            rows.forEach(row => {
+                table += '<tr>';
+                row.forEach(cell => {
+                    table += `<td>${cell}</td>`;
+                });
+                table += '</tr>';
+            });
+            table += '</tbody></table>';
+            return table;
+        }
+
+        // E1: Depósito a Plazo Fijo
+        function simularE1() {
+            const capital = parseFloat(document.getElementById('e1-capital').value);
+            const tiempo = parseInt(document.getElementById('e1-tiempo').value);
+            const tasa = parseFloat(document.getElementById('e1-tasa').value);
+
+            if (!validateInput(capital) || !validateInput(tiempo, 1) || !validateInput(tasa)) {
+                showError('e1-results', 'Por favor, ingrese valores válidos para todos los campos.');
+                return;
+            }
+
+            let K = capital;
+            let C = 0;
+            const resultados = [];
+            let interesTotal = 0;
+
+            while (C < tiempo) {
+                const I = K * tasa;
+                K = K + I;
+                C = C + 1;
+                interesTotal += I;
+                resultados.push([C, K.toFixed(2), I.toFixed(2)]);
+            }
+
+            const headers = ['Año (C)', 'Capital (K)', 'Interés Ganado (I)'];
+            const table = createTable(headers, resultados);
+
+            const html = `
+                <div class="final-results">
+                    <h3>Resultados Finales</h3>
+                    <div class="result-item">Capital Final: $<span class="result-value">${K.toFixed(2)}</span></div>
+                    <div class="result-item">Interés Total: $<span class="result-value">${interesTotal.toFixed(2)}</span></div>
+                </div>
+                ${table}
+            `;
+
+            document.getElementById('e1-results').innerHTML = html;
+            document.getElementById('e1-results').style.display = 'block';
+        }
+
+        // E2: Depósito Variable
+        function simularE2() {
+            const capital = parseFloat(document.getElementById('e2-capital').value);
+            const tiempo = parseInt(document.getElementById('e2-tiempo').value);
+            const rango1 = parseFloat(document.getElementById('e2-rango1-max').value);
+            const tasa1 = parseFloat(document.getElementById('e2-tasa1').value);
+            const rango2 = parseFloat(document.getElementById('e2-rango2-max').value);
+            const tasa2 = parseFloat(document.getElementById('e2-tasa2').value);
+            const tasa3 = parseFloat(document.getElementById('e2-tasa3').value);
+
+            if (!validateInput(capital) || !validateInput(tiempo, 1) || !validateInput(rango1) || 
+                !validateInput(tasa1) || !validateInput(rango2) || !validateInput(tasa2) || !validateInput(tasa3)) {
+                showError('e2-results', 'Por favor, ingrese valores válidos para todos los campos.');
+                return;
+            }
+
+            // Determinar tasa según el capital inicial
+            let tasaFija;
+            if (capital <= rango1) {
+                tasaFija = tasa1;
+            } else if (capital <= rango2) {
+                tasaFija = tasa2;
+            } else {
+                tasaFija = tasa3;
+            }
+
+            let K = capital;
+            let C = 0;
+            const resultados = [];
+
+            while (C < tiempo) {
+                const I = K * tasaFija;
+                K = K + I;
+                C = C + 1;
+                resultados.push([C, K.toFixed(2), I.toFixed(2)]);
+            }
+
+            const headers = ['Año (C)', 'Capital (K)', 'Interés Ganado (I)'];
+            const table = createTable(headers, resultados);
+
+            const html = `
+                <div class="final-results">
+                    <h3>Resultados Finales</h3>
+                    <div class="result-item">Tasa de Interés Fija Asignada: <span class="result-value">${(tasaFija * 100).toFixed(2)}%</span></div>
+                    <div class="result-item">Capital Acumulado Final: $<span class="result-value">${K.toFixed(2)}</span></div>
+                </div>
+                ${table}
+            `;
+
+            document.getElementById('e2-results').innerHTML = html;
+            document.getElementById('e2-results').style.display = 'block';
+        }
+
+        // E3: Juego de Dados
+        function simularE3() {
+            const juegos = parseInt(document.getElementById('e3-juegos').value);
+            const precio = parseFloat(document.getElementById('e3-precio').value);
+            const costo = parseFloat(document.getElementById('e3-costo').value);
+
+            if (!validateInput(juegos, 1) || !validateInput(precio) || !validateInput(costo)) {
+                showError('e3-results', 'Por favor, ingrese valores válidos para todos los campos.');
+                return;
+            }
+
+            let GNC = 0;
+            let NJGC = 0;
+            let CJ = 0;
+            const resultados = [];
+
+            while (CJ < juegos) {
+                const dado1 = Math.floor(1 + Math.random() * 6);
+                const dado2 = Math.floor(1 + Math.random() * 6);
+                const sumaDados = dado1 + dado2;
+                
+                let gananciaJuego;
+                if (sumaDados === 7) {
+                    gananciaJuego = precio - costo;
+                } else {
+                    gananciaJuego = precio;
+                    NJGC++;
+                }
+                
+                GNC += gananciaJuego;
+                CJ++;
+                resultados.push([CJ, dado1, dado2, sumaDados, gananciaJuego.toFixed(2)]);
+            }
+
+            const PJC = (NJGC / juegos) * 100;
+
+            const headers = ['Juego', 'Dado 1', 'Dado 2', 'Suma', 'Ganancia Casa'];
+            const table = createTable(headers, resultados);
+
+            const html = `
+                <div class="final-results">
+                    <h3>Resultados Finales</h3>
+                    <div class="result-item">Ganancia Neta de la Casa: $<span class="result-value">${GNC.toFixed(2)}</span></div>
+                    <div class="result-item">Número de Juegos que gana la Casa: <span class="result-value">${NJGC}</span></div>
+                    <div class="result-item">Porcentaje de Juegos que gana la Casa: <span class="result-value">${PJC.toFixed(2)}%</span></div>
+                </div>
+                ${table}
+            `;
+
+            document.getElementById('e3-results').innerHTML = html;
+            document.getElementById('e3-results').style.display = 'block';
+        }
+
+        // E4: Clientes en Tienda
+        function simularE4() {
+            const horas = parseInt(document.getElementById('e4-horas').value);
+            const costoFijo = parseFloat(document.getElementById('e4-costo-fijo').value);
+            const costoAdq = parseFloat(document.getElementById('e4-costo-adq').value);
+            const precioVenta = parseFloat(document.getElementById('e4-precio-venta').value);
+            const clientesMin = parseInt(document.getElementById('e4-clientes-min').value);
+            const clientesMax = parseInt(document.getElementById('e4-clientes-max').value);
+            const prob0 = parseFloat(document.getElementById('e4-prob-0').value);
+            const prob1 = parseFloat(document.getElementById('e4-prob-1').value);
+            const prob2 = parseFloat(document.getElementById('e4-prob-2').value);
+            const prob3 = parseFloat(document.getElementById('e4-prob-3').value);
+
+            if (!validateInput(horas, 1) || !validateInput(costoFijo) || !validateInput(costoAdq) || 
+                !validateInput(precioVenta) || !validateInput(clientesMin) || !validateInput(clientesMax) ||
+                !validateInput(prob0) || !validateInput(prob1) || !validateInput(prob2) || !validateInput(prob3)) {
+                showError('e4-results', 'Por favor, ingrese valores válidos para todos los campos.');
+                return;
+            }
+
+            // Validar que las probabilidades sumen 1
+            const sumaProb = prob0 + prob1 + prob2 + prob3;
+            if (Math.abs(sumaProb - 1.0) > 0.01) {
+                showError('e4-results', 'Las probabilidades deben sumar 1.0 (actual: ' + sumaProb.toFixed(2) + ')');
+                return;
+            }
+
+            let CH = 0;
+            let TArtCC = 0;
+            const resultados = [];
+
+            // Definir rangos acumulados
+            const rangos = [
+                { max: prob0, articulos: 0 },
+                { max: prob0 + prob1, articulos: 1 },
+                { max: prob0 + prob1 + prob2, articulos: 2 },
+                { max: 1.0, articulos: 3 }
+            ];
+
+            while (CH < horas) {
+                CH++;
+                
+                // Generar llegada de clientes
+                const rLleCLI = Math.random();
+                const LLECLI = Math.floor(clientesMin + (clientesMax - clientesMin + 1) * rLleCLI);
+                
+                let articulosHora = 0;
+                
+                // Procesar cada cliente
+                for (let CClie = 0; CClie < LLECLI; CClie++) {
+                    const rArtCC = Math.random();
+                    
+                    // Determinar artículos comprados según distribución
+                    let artículosComprados = 0;
+                    for (let rango of rangos) {
+                        if (rArtCC <= rango.max) {
+                            artículosComprados = rango.articulos;
+                            break;
+                        }
+                    }
+                    
+                    articulosHora += artículosComprados;
+                }
+                
+                TArtCC += articulosHora;
+                resultados.push([CH, LLECLI, articulosHora, TArtCC]);
+            }
+
+            const GNeta = TArtCC * (precioVenta - costoAdq) - costoFijo;
+
+            const headers = ['Hora (CH)', 'Clientes Llegados', 'Artículos Hora', 'Total Acumulado'];
+            const table = createTable(headers, resultados);
+
+            const html = `
+                <div class="final-results">
+                    <h3>Resultados Finales</h3>
+                    <div class="result-item">Total Artículos Vendidos: <span class="result-value">${TArtCC}</span></div>
+                    <div class="result-item">Ganancia Neta: $<span class="result-value">${GNeta.toFixed(2)}</span></div>
+                </div>
+                ${table}
+            `;
+
+            document.getElementById('e4-results').innerHTML = html;
+            document.getElementById('e4-results').style.display = 'block';
+        }
+
+        // E5: Sistema de Inventario de Azúcar
+        function simularE5() {
+            const dias = parseInt(document.getElementById('e5-dias').value);
+            const capacidad = parseInt(document.getElementById('e5-capacidad').value);
+            const periodo = parseInt(document.getElementById('e5-periodo').value);
+            const costoOrdenar = parseFloat(document.getElementById('e5-costo-ordenar').value);
+            const costoInventario = parseFloat(document.getElementById('e5-costo-inventario').value);
+            const costoAdquisicion = parseFloat(document.getElementById('e5-costo-adquisicion').value);
+            const precioVenta = parseFloat(document.getElementById('e5-precio-venta').value);
+            const mediaDemanda = parseFloat(document.getElementById('e5-media-demanda').value);
+            const tiempoEntregaMin = parseInt(document.getElementById('e5-tiempo-entrega-min').value);
+            const tiempoEntregaMax = parseInt(document.getElementById('e5-tiempo-entrega-max').value);
+
+            if (!validateInput(dias, 1) || !validateInput(capacidad, 1) || !validateInput(periodo, 1) ||
+                !validateInput(costoOrdenar) || !validateInput(costoInventario) || !validateInput(costoAdquisicion) ||
+                !validateInput(precioVenta) || !validateInput(mediaDemanda, 0.01) || !validateInput(tiempoEntregaMin, 1) ||
+                !validateInput(tiempoEntregaMax, 1)) {
+                showError('e5-results', 'Por favor, ingrese valores válidos para todos los campos.');
+                return;
+            }
+
+            let CD = 0;
+            let IAZU = capacidad; // Inventario inicial a capacidad máxima
+            let CORDT = 0; // Costo total de ordenar
+            let CTINV = 0; // Costo total de inventario
+            let IBRU = 0; // Ingreso bruto
+            let CIADQ = 0; // Costo total de adquisición
+            let DIT = 0; // Demanda insatisfecha total
+            
+            const pedidosEnTransito = []; // Array de pedidos: {cantidad, tiempoEntrega}
+            const resultados = [];
+
+            while (CD < dias) {
+                CD++;
+                
+                // Generar demanda exponencial usando transformada inversa
+                const rDAZU = Math.random();
+                const DAZU = -mediaDemanda * Math.log(1 - rDAZU);
+                
+                // Procesar pedidos en tránsito
+                for (let i = pedidosEnTransito.length - 1; i >= 0; i--) {
+                    pedidosEnTransito[i].tiempoEntrega--;
+                    if (pedidosEnTransito[i].tiempoEntrega === 0) {
+                        IAZU += pedidosEnTransito[i].cantidad;
+                        CIADQ += pedidosEnTransito[i].cantidad * costoAdquisicion;
+                        pedidosEnTransito.splice(i, 1);
+                    }
+                }
+                
+                // Revisión/Pedido (cada N días)
+                let PAZU = 0;
+                if (CD % periodo === 0 && IAZU < capacidad) {
+                    PAZU = capacidad - IAZU;
+                    if (PAZU > 0) {
+                        CORDT += costoOrdenar;
+                        const tiempoEntrega = Math.floor(tiempoEntregaMin + Math.random() * (tiempoEntregaMax - tiempoEntregaMin + 1));
+                        pedidosEnTransito.push({ cantidad: PAZU, tiempoEntrega: tiempoEntrega });
+                    }
+                }
+                
+                // Actualizar inventario y demanda
+                let demandaSurtida = 0;
+                if (IAZU >= DAZU) {
+                    IAZU -= DAZU;
+                    demandaSurtida = DAZU;
+                } else {
+                    demandaSurtida = IAZU;
+                    DIT += (DAZU - IAZU);
+                    IAZU = 0;
+                }
+                
+                // Calcular costos y ganancias diarias
+                CTINV += IAZU * costoInventario;
+                IBRU += demandaSurtida * precioVenta;
+                
+                // Determinar tiempo de entrega actual
+                let TENTActual = 0;
+                if (pedidosEnTransito.length > 0) {
+                    TENTActual = pedidosEnTransito[0].tiempoEntrega;
+                }
+                
+                resultados.push([CD, DAZU.toFixed(2), IAZU.toFixed(2), PAZU.toFixed(2), TENTActual, DIT.toFixed(2)]);
+            }
+
+            const CTOT = CIADQ + CORDT + CTINV;
+            const GNETA = IBRU - CTOT;
+            // Actualizar indicadores en panel inicial
+            document.getElementById('e5-ibru').textContent = IBRU.toFixed(2);
+            document.getElementById('e5-ctot').textContent = CTOT.toFixed(2);
+            document.getElementById('e5-gneta').textContent = GNETA.toFixed(2);
+            document.getElementById('e5-dit').textContent = DIT.toFixed(2);
+            const esCapacidadSuficiente = DIT === 0 ? "Sí" : "No";
+
+            const headers = ['Día (CD)', 'Demanda (DAZU)', 'Inventario (IAZU)', 'Pedido (PAZU)', 'Tiempo Entrega', 'Demanda Insatisfecha'];
+            const table = createTable(headers, resultados);
+
+            const html = `
+                <div class="final-results">
+                    <h3>Resultados Finales</h3>
+                    <div class="result-item">Ingreso Bruto Diario (IBRU): $<span class="result-value">${IBRU.toFixed(2)}</span></div>
+                    <div class="result-item">Costo Total (CTOT): $<span class="result-value">${CTOT.toFixed(2)}</span></div>
+                    <div class="result-item">Ganancia Neta (GNETA): $<span class="result-value">${GNETA.toFixed(2)}</span></div>
+                    <div class="result-item">Demanda Insatisfecha Total (DIT): <span class="result-value">${DIT.toFixed(2)} Kg</span></div>
+                    <div class="result-item">¿Es la capacidad suficiente?: <span class="result-value">${esCapacidadSuficiente}</span></div>
+                </div>
+                ${table}
+            `;
+
+            document.getElementById('e5-results').innerHTML = html;
+            document.getElementById('e5-results').style.display = 'block';
+        }
+
+        // E6: Gallina Ponedora
+        function simularE6() {
+            const dias = parseInt(document.getElementById('e6-dias').value);
+            const mediaPoisson = parseFloat(document.getElementById('e6-media-poisson').value);
+            const precioHuevo = parseFloat(document.getElementById('e6-precio-huevo').value);
+            const precioPollo = parseFloat(document.getElementById('e6-precio-pollo').value);
+            const probRoto = parseFloat(document.getElementById('e6-prob-roto').value) / 100;
+            const probPollo = parseFloat(document.getElementById('e6-prob-pollo').value) / 100;
+            const probHuevo = parseFloat(document.getElementById('e6-prob-huevo').value) / 100;
+            const probMuerte = parseFloat(document.getElementById('e6-prob-muerte').value) / 100;
+            const probSupervivencia = parseFloat(document.getElementById('e6-prob-supervivencia').value) / 100;
+
+            if (!validateInput(dias, 1) || !validateInput(mediaPoisson, 0.01) || !validateInput(precioHuevo) ||
+                !validateInput(precioPollo) || !validateInput(probRoto) || !validateInput(probPollo) ||
+                !validateInput(probHuevo) || !validateInput(probMuerte) || !validateInput(probSupervivencia)) {
+                showError('e6-results', 'Por favor, ingrese valores válidos para todos los campos.');
+                return;
+            }
+
+            // Validar que las probabilidades de eventos sumen 1
+            const sumaProbEventos = probRoto + probPollo + probHuevo;
+            if (Math.abs(sumaProbEventos - 1.0) > 0.01) {
+                showError('e6-results', 'Las probabilidades de eventos del huevo deben sumar 100% (actual: ' + (sumaProbEventos * 100).toFixed(1) + '%)');
+                return;
+            }
+
+            // Validar que las probabilidades de supervivencia sumen 1
+            const sumaProbSupervivencia = probMuerte + probSupervivencia;
+            if (Math.abs(sumaProbSupervivencia - 1.0) > 0.01) {
+                showError('e6-results', 'Las probabilidades de supervivencia del pollo deben sumar 100% (actual: ' + (sumaProbSupervivencia * 100).toFixed(1) + '%)');
+                return;
+            }
+
+            let CD = 0;
+            let THR = 0; // Total huevos rotos
+            let TPS = 0; // Total pollos que sobreviven
+            let TH = 0;  // Total huevos que permanecen
+            let IGT = 0; // Ingreso total
+            const resultados = [];
+
+            // Distribución acumulada de Poisson para λ=2
+            const poissonRanges = [
+                { max: 0.37, huevos: 0 },
+                { max: 0.74, huevos: 1 },
+                { max: 0.92, huevos: 2 },
+                { max: 0.98, huevos: 3 },
+                { max: 1.00, huevos: 4 }
+            ];
+
+            // Ajustar rangos según la media de Poisson
+            const adjustedRanges = poissonRanges.map((range, index) => ({
+                max: Math.min(1.0, range.max * (mediaPoisson / 2)),
+                huevos: index
+            }));
+
+            while (CD < dias) {
+                CD++;
+                
+                // Generar huevos puestos usando distribución de Poisson
+                const rHPG = Math.random();
+                let HPG = 0;
+                for (let range of adjustedRanges) {
+                    if (rHPG <= range.max) {
+                        HPG = range.huevos;
+                        break;
+                    }
+                }
+                
+                let THRDia = 0;
+                let TPSDia = 0;
+                let THDia = 0;
+                
+                // Procesar cada huevo
+                for (let H = 0; H < HPG; H++) {
+                    const rEH = Math.random();
+                    
+                    if (rEH <= probRoto) {
+                        // Huevo roto
+                        THRDia++;
+                        THR++;
+                    } else if (rEH <= probRoto + probPollo) {
+                        // Pollo nacido
+                        const rEP = Math.random();
+                        if (rEP <= probSupervivencia) {
+                            // Pollo sobrevive
+                            TPSDia++;
+                            TPS++;
+                        }
+                        // Si no sobrevive, no se cuenta
+                    } else {
+                        // Huevo permanece como huevo
+                        THDia++;
+                        TH++;
+                    }
+                }
+                
+                // Calcular ingreso diario
+                const ingresoDiario = (TPSDia * precioPollo) + (THDia * precioHuevo);
+                IGT += ingresoDiario;
+                
+                resultados.push([CD, HPG, THR, TPS, TH, IGT.toFixed(2)]);
+            }
+
+            const IDP = IGT / dias; // Ingreso promedio diario
+
+            const headers = ['Día (CD)', 'Huevos Puestos (HPG)', 'Total Huevos Rotos', 'Total Pollos Sobreviven', 'Total Huevos Permanecen', 'Ingreso Total Acumulado'];
+            const table = createTable(headers, resultados);
+
+            const html = `
+                <div class="final-results">
+                    <h3>Resultados Finales</h3>
+                    <div class="result-item">Ingreso Neto Total: $<span class="result-value">${IGT.toFixed(2)}</span></div>
+                    <div class="result-item">Ingreso Promedio Diario: $<span class="result-value">${IDP.toFixed(2)}</span></div>
+                    <div class="result-item">Total Huevos Rotos: <span class="result-value">${THR}</span></div>
+                    <div class="result-item">Total Pollos que Sobreviven: <span class="result-value">${TPS}</span></div>
+                    <div class="result-item">Total Huevos que Permanecen: <span class="result-value">${TH}</span></div>
+                </div>
+                ${table}
+            `;
+
+            document.getElementById('e6-results').innerHTML = html;
+            document.getElementById('e6-results').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
